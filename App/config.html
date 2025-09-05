@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings | QMS</title>
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="./img/svg/logo.svg" type="image/x-icon">
+  <!-- Icons. Uncomment required icon fonts -->
+  <link rel="stylesheet" href="libs/bootstrap/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="libs/font-awesome-4.7.0/css/font-awesome.min.css" />
+  <link rel="stylesheet" href="css/util.css" />
+    <link rel="stylesheet" type="text/css" href="libs/jquery/jquery.datetimepicker.min.css" />
+  <!--===============================================================================================-->
+  <link rel="stylesheet" type="text/css" href="libs/Datatables/css/jquery.dataTables.min.css" />
+  <link rel="stylesheet" type="text/css" href="libs/Datatables/css/buttons.dataTables.min.css" />
+  <link rel="stylesheet" type="text/css" href="libs/sweetalerts/css/sweetalert2.min.css" />
+    <!--===============================================================================================-->
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="./css/style.min.css">
+</head>
+
+<body>
+  <div class="layer"></div>
+<!-- ! Body -->
+<a class="skip-link sr-only" href="#skip-target">Skip to content</a>
+<div class="page-flex">
+  <!-- ! Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-start">
+        <div class="sidebar-head">
+            <a href="/" class="logo-wrapper" title="Home">
+                <span class="sr-only">Home</span>
+                <span class="icon logo" aria-hidden="true"></span>
+                <div class="logo-text">
+                    <span class="logo-title">Narine</span>
+                    <span class="logo-subtitle">QMS Service</span>
+                </div>
+
+            </a>
+            <button class="sidebar-toggle transparent-btn" title="Menu" type="button">
+                <span class="sr-only">Toggle menu</span>
+                <span class="icon menu-toggle" aria-hidden="true"></span>
+            </button>
+        </div>
+        <div class="sidebar-body">
+            <ul class="sidebar-body-menu">
+                <li>
+                    <a class="active" href="dashboard.html"><span class="icon home" aria-hidden="true"></span>Dashboard</a>
+                </li>
+                <li>
+                  <a href="request.html"><span class="icon setting" aria-hidden="true"></span>Log a request</a>
+              </li>
+                <li>
+                    <a href="comments.html">
+                        <span class="icon message" aria-hidden="true"></span>
+                        Notifications
+                    </a>
+                    <span class="msg-counter">7</span>
+                </li>
+            </ul>
+            <span class="system-menu__title">system</span>
+            <ul class="sidebar-body-menu">
+                <li>
+                    <a href="users.html"><span class="icon user-3" aria-hidden="true"></span>Users</a>
+                </li>
+                <li>
+                    <a href="##"><span class="icon setting" aria-hidden="true"></span>Settings</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="sidebar-footer">
+        <a href="##" class="sidebar-user">
+            <span class="sidebar-user-img">
+                <picture><source srcset="./img/avatar/avatar-illustrated-01.webp" type="image/webp"><img src="./img/avatar/avatar-illustrated-01.png" alt="User name"></picture>
+            </span>
+            <div class="sidebar-user-info">
+                <span class="sidebar-user__title">Nafisa Sh.</span>
+                <span class="sidebar-user__subtitle">Support manager</span>
+            </div>
+        </a>
+    </div>
+</aside>
+  <div class="main-wrapper">
+    <!-- ! Main nav -->
+    <nav class="main-nav--bg">
+  <div class="container main-nav">
+    <div class="main-nav-start">
+      <div class="search-wrapper">
+        <i data-feather="search" aria-hidden="true"></i>
+        <input type="text" placeholder="Enter keywords ..." required>
+      </div>
+    </div>
+    <div class="main-nav-end">
+      <button class="sidebar-toggle transparent-btn" title="Menu" type="button">
+        <span class="sr-only">Toggle menu</span>
+        <span class="icon menu-toggle--gray" aria-hidden="true"></span>
+      </button>
+      <div class="lang-switcher-wrapper">
+        <button class="lang-switcher transparent-btn" type="button">
+          EN
+          <i data-feather="chevron-down" aria-hidden="true"></i>
+        </button>
+        <ul class="lang-menu dropdown">
+          <li><a href="##">English</a></li>
+          <li><a href="##">French</a></li>
+          <li><a href="##">Uzbek</a></li>
+        </ul>
+      </div>
+      <button class="theme-switcher gray-circle-btn" type="button" title="Switch theme">
+        <span class="sr-only">Switch theme</span>
+        <i class="sun-icon" data-feather="sun" aria-hidden="true"></i>
+        <i class="moon-icon" data-feather="moon" aria-hidden="true"></i>
+      </button>
+      <div class="notification-wrapper">
+        <button class="gray-circle-btn dropdown-btn" title="To messages" type="button">
+          <span class="sr-only">To messages</span>
+          <span class="icon notification active" aria-hidden="true"></span>
+        </button>
+        <ul class="users-item-dropdown notification-dropdown dropdown">
+          <li>
+            <a href="##">
+              <div class="notification-dropdown-icon info">
+                <i data-feather="check"></i>
+              </div>
+              <div class="notification-dropdown-text">
+                <span class="notification-dropdown__title">System just updated</span>
+                <span class="notification-dropdown__subtitle">The system has been successfully upgraded. Read more
+                  here.</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="##">
+              <div class="notification-dropdown-icon danger">
+                <i data-feather="info" aria-hidden="true"></i>
+              </div>
+              <div class="notification-dropdown-text">
+                <span class="notification-dropdown__title">The cache is full!</span>
+                <span class="notification-dropdown__subtitle">Unnecessary caches take up a lot of memory space and
+                  interfere ...</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="##">
+              <div class="notification-dropdown-icon info">
+                <i data-feather="check" aria-hidden="true"></i>
+              </div>
+              <div class="notification-dropdown-text">
+                <span class="notification-dropdown__title">New Subscriber here!</span>
+                <span class="notification-dropdown__subtitle">A new subscriber has subscribed.</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="link-to-page" href="##">Go to Notifications page</a>
+          </li>
+        </ul>
+      </div>
+      <div class="nav-user-wrapper">
+        <button href="##" class="nav-user-btn dropdown-btn" title="My profile" type="button">
+          <span class="sr-only">My profile</span>
+          <span class="nav-user-img">
+            <picture><source srcset="./img/avatar/avatar-illustrated-02.webp" type="image/webp"><img src="./img/avatar/avatar-illustrated-02.png" alt="User name"></picture>
+          </span>
+        </button>
+        <ul class="users-item-dropdown nav-user-dropdown dropdown">
+          <li><a href="##">
+              <i data-feather="user" aria-hidden="true"></i>
+              <span>Profile</span>
+            </a></li>
+          <li><a href="##">
+              <i data-feather="settings" aria-hidden="true"></i>
+              <span>Account settings</span>
+            </a></li>
+          <li><a class="danger" href="##">
+              <i data-feather="log-out" aria-hidden="true"></i>
+              <span>Log out</span>
+            </a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>
+    <!-- ! Main -->
+    <main class="main users chart-page" id="skip-target">
+      <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                 
+                
+              <div id="divSummary" class="row">
+                  <div class="row">
+                    
+                    <!-- Transactions -->
+                  <div class="col-md-12 col-lg-12 order-1 mb-4">
+                    <div class="card h-100">
+                      <div class="card-header d-flex align-items-center justify-content-between pb-0">
+                        <div class="card-title mb-0">
+                          <h5 class="m-0 me-2">System Audit</h5>
+                          <small class="text-muted">Generate system logs. Login, Updated and New records</small>
+                        </div>
+                        <div class="dropdown">
+                          <button
+                            class="btn p-0"
+                            type="button"
+                            id="orederStatistics"
+                            data-bs-toggle="dropdown"
+                            aria-haspopup="true"
+                            aria-expanded="false"
+                          >
+                            <i class="fa fa-ellipsis-v"></i>
+                          </button>
+                          <div class="dropdown-menu dropdown-menu-end" aria-labelledby="orederStatistics">
+                            <a class="dropdown-item" href="javascript:void(0);">Select All</a>
+                            <a class="dropdown-item" href="javascript:void(0);">Refresh</a>
+                          </div>
+                        </div>
+                      </div>
+                      <hr class="my-0" />
+                      <div class="card-body">
+                        <div class="row">
+                          <div class="col-md-4">
+                            <label for="txtDateFrom"><i class="fa fa-calendar"></i> Date From</label>
+                              <input type="text" id="txtDateFrom" class="form-control date_only" placeholder="Logs From">
+                          </div>
+                          <div class="col-md-4">
+                            <label for="txtDateTo"><i class="fa fa-calendar"></i> Date To</label>
+                              <input type="text" id="txtDateTo" class="form-control date_only" placeholder="Logs Till">
+                          </div>
+                          <div class="col-md-4 mb-3">
+                            <button class="btn btn-success btn-flat btn-block" id="btnGenerateReport" style="margin-top: 20px;"  type="button"><i class="fa fa-search"></i>&nbsp;Generate</button>
+                            </div>
+                        </div>
+                        <div id="row">
+                          <div class="table-responsive">
+                            <table class="table" id="tblAuditLogs" width="100%">
+                                <thead class="text-primary"></thead>
+                                <tbody>
+                                </tbody>
+                            </table>
+                        </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!--/ Transactions -->
+
+                    <!-- Information Overview -->
+                    <div class="col-md-6 col-lg-6 order-1 mb-4">
+                      <div class="card h-100">
+                        <div class="card-header d-flex align-items-center justify-content-between pb-0">
+                          <div class="card-title mb-0">
+                            <h5 class="m-0 me-2">Lookup Family</h5>
+                            <small class="text-muted">Add or Update family lookups</small>
+                          </div>
+                        </div>
+                        <hr class="my-0" />
+                        <div class="card-body">
+                          <button
+                                  type="button"
+                                  class="btn btn-success btn-sm mb-3"
+                                  id="btnLoadLookup">
+                          <i class="fa fa-refresh"></i> Load Lookup</button>
+                          <button
+                                  type="button"
+                                  class="btn btn-primary btn-sm mb-3" style="float: right;"
+                                  id="btnNewFamLookup"
+                          ><i class="fa fa-plus"></i> Add Family Lookup</button>
+
+                          <table id="tblLookupFamily" class="table table-responsive table-stripped"></table>
+                        </div>
+                      </div>
+                    </div>
+                    <!--/ Information Overview -->
+                  
+                  <!-- System Lookups -->
+                  <div class="col-md-6 col-lg-4 col-xl-6 order-2 mb-4">
+                    <div class="card h-100">
+                      <div class="card-header d-flex align-items-center justify-content-between pb-0">
+                        <div class="card-title mb-0">
+                          <h5 class="m-0 me-2">System Lookups</h5>
+                          <small class="text-muted">Manage system menu's here.</small>
+                        </div>
+                      </div>
+                      <hr class="my-0" />
+                      <div class="card-body">
+                        <div class="row">
+                          <div class="col-md-6 mb-3">
+                          <label for="cbLookupFam">Lookup Type</label>
+                          <select class="form-select" id="cbLookupFam"></select>
+                          
+                        </div>
+                        <div class="col-md-6 mb-3">
+                          <button
+                            type="button"
+                            class="btn btn-primary" style="float: right;"
+                            id="btnNewLooup"
+                            ><i class="fa fa-plus"></i> Add Lookup</button>
+                        </div>
+                        </div>
+                        
+                        <div class="col-md-12">
+                          <table class="table" id="tblLookups"></table>
+
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!--/ System Lookups -->
+  
+                   
+                </div>
+                 <!-- Error Log -->
+                 <div class="col-md-6 col-lg-6 order-1 mb-4">
+                  <div class="card h-100">
+                    <div class="card-header d-flex align-items-center justify-content-between pb-0">
+                      <div class="card-title mb-0">
+                        <h5 class="m-0 me-2">Error Log</h5>
+                        <small class="text-muted">Load system generated error logs</small> 
+                      </div>
+                    </div>
+                    <hr class="my-0" />
+                    <div class="card-body">
+                      <div class="row">
+                        <div class="col-md-4 mb-3">
+                          <button class="btn btn-success btn-flat btn-block" id="btnGetFile" style="margin-top: 20px;"  type="button"><i class="fa fa-refresh"></i> Load File</button>
+                          </div>
+                      </div>
+                      <div id="row">
+                        <div class="content">
+                          <pre id="divError">
+
+                          </pre>
+                      </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!--/ Error Log -->
+                 <!-- System Modules -->
+                 <div class="col-md-6 col-lg-6 order-2 mb-4">
+                  <div class="card h-100">
+                    <div class="card-header d-flex align-items-center justify-content-between pb-0">
+                      <div class="card-title mb-0">
+                        <h5 class="m-0 me-2">System Modules</h5>
+                        <small class="text-muted">Manage system modules.</small>
+                      </div>
+                    </div>
+                    <hr class="my-0" />
+                    <div class="card-body">
+                      <div class="row">
+                        <div class="col-md-6 mb-3">
+                        <label for="cbModules">System Modules</label>
+                        <select class="form-select Modules" id="cbModules"></select>
+                        
+                      </div>
+                      <div class="col-md-6 mb-3">
+                        <button
+                          type="button"
+                          class="btn btn-primary" style="float: right;"
+                          id="btnNewAccess"
+                          ><i class="fa fa-plus"></i> Add Access</button>
+                      </div>
+                      </div>
+                      
+                      <div class="col-md-12">
+                        <table class="table" id="tblSystemModules"></table>
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!--/ System Modules -->
+              </div>
+            </div>
+          </div>
+        
+      </div>
+    </main>
+    <!-- ! Footer -->
+    <footer class="footer">
+  <div class="container footer--flex">
+    <div class="footer-start">
+      <p>2025 ©  Narine Technologies </p>
+    </div>
+    <ul class="footer-end">
+      <li><a href="##">About</a></li>
+      <li><a href="##">Support</a></li>
+      <li><a href="##">Puchase</a></li>
+    </ul>
+  </div>
+</footer>
+  </div>
+</div>
+
+<!-- ! Modals-->
+<!-- Lookups  -->
+<div class="modal fade" id="mdlLookups" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+      <div class="modal-content">
+          <div class="modal-header  hdBackgroud">
+              <h5 class="modal-title" id="mdlTitle"> Lookup</h5>
+              <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+              <form class="needs-validation" novalidate>
+                  <div class="row">
+                      <div class="col-md-8">
+                          <label for="cbRole">Lookup</label>
+                          <input type="text" id="txtLookup" class="form-control">
+                      </div>
+                      <div class="col-md-4">
+                        <div class="form-check form-switch">
+                          <label class="form-check-label" for="chkIsActive">Status</label>
+                            <input class="form-check-input" style="height: 40px;width: 80px;margin-top: 20px;" type="checkbox" id="chkIsActive" />
+                          </div>
+                    </div>
+                  </div>
+                  
+              </form>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-danger btn-round Fleft" data-bs-dismiss="modal" style="float: left"><i class="fa fa-close"></i>&nbsp; Cancel  </button>
+            <button class="btn btn-success btn-round " id="btnSaveLookup" style="float: right" type="button"><i class="fa fa-save"></i>&nbsp; Save  </button>
+          </div>
+      </div>
+  </div>
+  </div>
+<!--/ end Lookups -->
+
+<!-- Lookup Family  -->
+<div class="modal fade" id="mdlFamLookups" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header  hdBackgroud">
+        <h5 class="modal-title"> Lookup</h5>
+        <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <form class="needs-validation" novalidate>
+          <div class="row">
+            <div class="col-md-12">
+              <label for="txtFamLookup">System Family</label>
+              <input type="text" id="txtFamLookup" class="form-control">
+            </div>
+          </div>
+
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-danger btn-round" data-bs-dismiss="modal" style="float: left"><i class="fa fa-close"></i>&nbsp; Cancel  </button>
+        <button class="btn btn-success btn-round " id="btnSaveFamLookup" style="float: right" type="button"><i class="fa fa-save"></i>&nbsp; Save  </button>
+      </div>
+    </div>
+  </div>
+</div>
+<!--/ Lookup Family -->
+
+<!-- System Modules  -->
+<div class="modal fade" id="mdlModules" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+      <div class="modal-content">
+          <div class="modal-header  hdBackgroud">
+              <h5 class="modal-title" id="mdlTitle"> System Modules</h5>
+              <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+              <form id="frmAccess" class="needs-validation" novalidate>
+                  <div class="row">
+                    <div class="col-md-12">
+                      <label for="cbSysRole">System Role</label>
+                      <select class="form-select" id="cbSysRole"></select>
+                  </div>
+                      <div class="col-md-6">
+                          <label for="cbModule">Modules</label>
+                          <select class="form-select Modules" id="cbModule"></select>
+                      </div>
+                      <div class="col-md-6">
+                        <label for="cbSubModule">Sub Module</label>
+                        <select class="form-select" id="cbSubModule"></select>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="txtUrl">Page Url</label>
+                    <input class="form-control" id="txtUrl" name="txtUrl" placeholder="e.g page.html">
+                  </div>
+                  <div class="col-md-6">
+                    <label for="cbIcon">Icon</label>
+                    <select class="form-select" id="cbIcon"></select>
+                </div>
+                    <div class="col-md-12">
+                      <label for="txtAccessNotes">Notes</label>
+                      <textarea class="form-control" id="txtAccessNotes"></textarea>
+                  </div>
+                      <div class="col-md-4">
+                        <div class="form-check form-switch">
+                          <label class="form-check-label" for="chkIsSubActive">Status</label>
+                            <input class="form-check-input" style="height: 40px;width: 80px;margin-top: 20px;" type="checkbox" id="chkIsSubActive" />
+                          </div>
+                    </div>
+                  </div>
+                  
+              </form>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-success btn-round btn-block saveAction" 
+            id="btnSaveAccess" style="float: right" type="button"><i class="fa fa-save"></i>&nbsp; Save  </button>
+          </div>
+      </div>
+  </div>
+  </div>
+<!--/ System Modules -->
+
+  
+<!-- Chart library -->
+
+<script src="libs/jquery/jquery.js"></script>
+<script src="libs/popper/popper.js"></script>
+ <script src="libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+<script src="libs/jquery/jquery.blockUI.js"></script>
+<script src="libs/jquery/jquery.validate.min.js"></script>
+<script src="libs/sweetalerts/js/sweetalert2.all.min.js"></script>
+<script src="libs/toasts/js/toastr.min.js"></script>
+<script src="libs/jquery/jquery.datetimepicker.js"></script>
+<!--===============================================================================================-->
+<script src="libs/Datatables/js/jquery.dataTables.min.js"></script>
+<script src="libs/Datatables/js/dataTables.buttons.min.js"></script>
+<script src="libs/Datatables/js/buttons.flash.min.js"></script>
+<script src="libs/Datatables/js/buttons.html5.min.js"></script>
+<script src="libs/Datatables/js/jszip.min.js"></script>
+<script src="libs/Datatables/js/pdfmake.min.js"></script>
+<script src="libs/Datatables/js/vfs_fonts.js"></script>
+<!-- Icons library -->
+<script src="plugins/feather.min.js"></script>
+  <!--===============================================================================================-->
+  <script src="App_Scripts/globals.js"></script>
+  <!--===============================================================================================-->
+  <script src="App_Scripts/common.js?v=2.03"></script>
+  <!--===============================================================================================-->
+  <script src="libs/NiceEdit/nicEdit.js"></script>
+  <!--===============================================================================================-->
+  <script src="App_Scripts/config.js?v=2.6"></script>
+</body>
+
+</html>

@@ -1,0 +1,5 @@
+[25-Jul-2024 13:15:47 Africa/Johannesburg] PHP Fatal error:  Uncaught PDOException: SQLSTATE[42000]: Syntax error or access violation: 1318 Incorrect number of arguments for PROCEDURE lebitsinareco_dev.spInvoiceUpsert; expected 11, got 10 in /home/lebitsinareco/public_html/dev.lebitsinare.co.za/Web/app_data/service.php:1456
+Stack trace:
+#0 /home/lebitsinareco/public_html/dev.lebitsinare.co.za/Web/app_data/service.php(1456): PDOStatement->execute()
+#1 {main}
+  thrown in /home/lebitsinareco/public_html/dev.lebitsinare.co.za/Web/app_data/service.php on line 1456
