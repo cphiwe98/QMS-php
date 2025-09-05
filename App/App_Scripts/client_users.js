@@ -21,7 +21,6 @@ $(document).ready(function (e) {
         $('#liLogRequest').hide();
     }
 
-    //checkSession();
     setupPage();
     
     // Initialize form validation
@@ -42,8 +41,7 @@ $(document).ready(function (e) {
         e.preventDefault(); 
         resetRequestForm(); 
     });
-
-   
+      
 
 });
 

@@ -21,6 +21,7 @@ $(document).ready(function ()
     userEmail = getCookie("Email");
     BizID = getCookie("BizID");
 
+    
     if (appUserID) {
 
         mLocation = true;
