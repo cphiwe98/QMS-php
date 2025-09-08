@@ -1,9 +1,18 @@
-let DTRequests;
+let DTRequests, userFullName="", userContact="";
 let docID = 0,nRequestID = 0;
 let inBizID = 0;
 $(document).ready(function (e) {
     let userEmail = getCookie("Email");
     console.log("User Email from cookie:", userEmail);
+    getUserByEmail(userEmail, function (user) {
+        // this function runs after AJAX completes
+        userFullName = user.Name + " " + user.Surname;
+        userContact = user.Contact;
+        userEmail = user.Email;
+
+        console.log("userFullName: ", userFullName, "userContact: ", userContact);
+
+    });
 
     if (userEmail.includes("@narine.co.za") || userEmail.includes("@imogene.co.za")) {
         externalUser = true;
@@ -38,7 +47,7 @@ $(document).ready(function (e) {
         resetRequestForm(); 
     });
 
-   
+    //$('#itRequestModal').on('hidden.bs.modal', function () { $('#documentsList').empty(); });
 
 });
 
@@ -226,13 +235,14 @@ function viewRequest(inID) {
     setID(inID);
     console.log("viewRequest: ",inID);
     for (let i = 0; i < arrRequests.length; i++) {
-        if(arrRequests[i].RID == inID){
+        if (arrRequests[i].RID == inID) {
+            console.log("arrRequests[i]: ", arrRequests[i]);
             $("#txtFullName").val(arrRequests[i].FullName);
             $("#txtPhone").val(arrRequests[i].Phone);
             $("#cbDepartment").val(arrRequests[i].Department).change();
             $("#txtEmail").val(arrRequests[i].Email);
-            $("#cbRequestType").val(arrRequests[i].RequestType).change();
-            $("#cbPriority").val(arrRequests[i].Priority).change();
+            $("#cbRequestType").val(arrRequests[i].ReqtypeID).change();
+            $("#cbPriority").val(arrRequests[i].PriorityID).change();
             $("#txtDescription").val(arrRequests[i].Description);
             $("#txtErrorMessage").val(arrRequests[i].ErrorMessage);
             $("#txtSteps").val(arrRequests[i].Steps);
@@ -299,6 +309,7 @@ function onClickNewRequest() {
 
 function tblRequests() {
     let arrCols = [
+        { "sTitle": "RID", "bVisible": false  },
         { "sTitle": "Ref ID" },
         { "sTitle": "Name" },
         { "sTitle": "Contact" },
@@ -334,14 +345,19 @@ function onClickSaveRequest() {
     if (!$("#frmRequest").valid()) {
         return false;
     }
+    let id = getCookie("BizID");
 
+    console.log("cbDepartment val: ", $('#cbDepartment').val());
     var formData = new FormData();
     formData.append('nRefID', nRequestID || 0);
-    formData.append('nBizID', inBizID || 0);
-    formData.append('strFullName', $('#txtFullName').val().trim());
-    formData.append('strPhone', $('#txtPhone').val().trim());
+    /* formData.append('nBizID', inBizID || 0);*/
+    formData.append('nBizID', id || 0);
+    //formData.append('strFullName', $('#txtFullName').val().trim());
+    //formData.append('strPhone', $('#txtPhone').val().trim());
+    formData.append('strFullName', userFullName.trim());
+    formData.append('strPhone', userContact.trim());
     formData.append('strDepartment', $('#cbDepartment').val());
-    formData.append('strEmail', $('#txtEmail').val().trim());
+    formData.append('strEmail', userEmail.trim());
     formData.append('strRequestType', $('#cbRequestType').val());
     formData.append('strPriority', $('#cbPriority').val());
     formData.append('strDescription', $('#txtDescription').val().trim());
@@ -357,7 +373,7 @@ function onClickSaveRequest() {
     formData.append('process', "saveRequest");
     
 
-    console.log(inID,inBizID);
+    //console.log(inID,inBizID);
     // Submit form data
      $.ajax({
         type: 'post',
@@ -415,6 +431,10 @@ function loadRequests() {
         inBizID: getCookie("BizID")
     };
 
+
+    let $list = $('#documentsList');
+    $list.empty();
+
     console.log("loadRequests: ", data);
     $.ajax({
         type:"POST",
@@ -433,7 +453,7 @@ function loadRequests() {
 }
 
 function onSuccessLoadRequests(requestData) {
-    console.log(requestData);
+    console.log("onSuccessLoadRequests: ",requestData);
     arrRequests = requestData;
     DTRequests.fnClearTable();
     if (arrRequests && arrRequests.length > 0) {
@@ -444,18 +464,66 @@ function onSuccessLoadRequests(requestData) {
             row = new Array();
 
             var item = arrRequests[i];
+            
             row.push(item.RID);
+            row.push(item.ReferenceNumber);
             row.push(item.FullName);
             row.push(item.Phone);
-            row.push(item.strReqTypeID);
-            row.push(item.strDateCreated);
-            row.push(item.strCreatedBy);
+            /*  row.push(item.strReqTypeID);*/
+            row.push(item.RequestType);
+            //row.push(item.ReqtypeID);
+            row.push(item.DateCreated);
+            row.push(item.FullName);
             row.push('<button onclick="onClickDeleteDoc('+item.RID+',\'' + item.fileName +'\')" class="btn btn-danger btn-flat delete"><span class="fa fa-trash"></span> </button>');
             arrData.push(row);
+
+            //load the attachments            
+
+            let $list = $('#documentsList');
+            $list.empty();
+            let $link = '<a href="docs/' + item.FileName + '" download="' + item.OriginalFilename + '">' + item.OriginalFilename + '</a>'
+            let $li = $("<li>").append($link);
+            $list.append($li);
         }
         //DTRequests.fnClearTable();
         DTRequests.fnAddData(arrData);
     }
+}
+
+function getLookUpByID(id) {
+    let data = {
+        process: "getLookupByID",
+        nRID: id
+    };
+    console.log("getLookUpByID: ", data);
+
+    $.ajax({
+        type: 'post',
+        url: 'app_data/service.php',
+        data: data,
+        success: function (response) {
+            try {
+                console.log('getLookUpByID response: ', response);
+                let data = JSON.parse(response);
+                console.log('response data: ', data);
+
+                
+            } catch (e) {
+                console.error('Error parsing response:', e);
+                showToast('error', 'tr', 'Invalid response from server', 'Error');
+            }
+        },
+        processData: false,
+        contentType: false,
+        error: function (xhr, status, error) {
+            console.error('Ajax error:', error);
+            showToast('error', 'tr', 'Failed to submit request. Please try again.', 'Error');
+            OnError(xhr, status, error);
+        },
+        complete: function () {
+            UnBlockUI();
+        }
+    });
 }
 
 function viewDocuments(inID) {
@@ -523,6 +591,36 @@ function onClickConfirmDelete() {
         error: OnError,
         complete: function () {
             UnBlockUI();
+        }
+    });
+}
+
+function getUserByEmail(email, callback) {
+    let data = { process: "getBizUserByEmail", strEmail: email };
+
+    $.ajax({
+        type: 'post',
+        url: 'app_data/service.php',
+        data: data,
+        success: function (response) {
+            try {
+                let data = JSON.parse(response);
+
+                if (Array.isArray(data) && data.length > 0) {
+                    let user = data[0];
+                    if (callback) callback(user);
+                } else {
+                    console.warn("No user data found for this email");
+                    if (callback) callback(null);
+                }
+            } catch (e) {
+                console.error('Error parsing response:', e);
+                if (callback) callback(null);
+            }
+        },
+        error: function (xhr, status, error) {
+            console.error('Ajax error:', error);
+            if (callback) callback(null);
         }
     });
 }

@@ -428,8 +428,8 @@ require_once('../php/database.php');
         {
             $strEmail = $_POST['strEmail'];
             $inClientID = $_POST['clientId'];
-
-            $query = "SELECT * FROM business_users WHERE Email = '$strEmail' and BizID = $inClientID ORDER BY name";
+                        
+            $query = "SELECT * FROM business_users WHERE Email = '$strEmail' and  BizID = $inClientID ORDER BY name";
             $data = $db->query($query);
             $return = array();
             foreach($data as $row){
@@ -449,6 +449,41 @@ require_once('../php/database.php');
           //  }
             
         }
+        else if( $process == "getBizUserByEmail1")
+        {
+           $inEmail = $_POST['strEmail'];
+
+          // $stmt = $db->prepare("CALL spGetBizUserByEmail(?)");
+           //$stmt->execute([$inEmail]);
+//
+          // $data = $stmt->fetchAll(PDO::FETCH_ASSOC);
+           //$stmt->closeCursor(); // important with procedures
+
+          // foreach ($data as $row) {
+          //     $return[] = $row;
+         //  }
+
+           
+            $query = "SELECT * FROM business_users WHERE email = '$inEmail'";
+            $data = $db->query($query);
+            $return = array();
+            foreach($data as $row){
+                $return[] = $row;
+            }
+        }
+        else if ($process == "getBizUserByEmail") {
+    $inEmail = $_POST['strEmail'];
+
+    $query = "SELECT * FROM business_users WHERE Email = :email";
+    $stmt = $db->prepare($query);
+    $stmt->bindParam(':email', $inEmail);
+    $stmt->execute();
+
+    $return = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    echo json_encode($return);   
+    exit;
+}
 
         else if( $process == "clientLogin")
         {
@@ -1357,6 +1392,7 @@ require_once('../php/database.php');
             $filename = "";
             $sourcePath = "";
             $targetPath = "";
+            $newfilename = "";
 
             if(isset($_FILES['file'])) {
                 $sourcePath = $_FILES['file']['tmp_name'];
@@ -1369,8 +1405,6 @@ require_once('../php/database.php');
             }
 
             // Process file upload
-            
-
 
             try {
                 $query = "CALL spRequestUpsert(
@@ -1385,8 +1419,8 @@ require_once('../php/database.php');
                                 ,:strDescription
                                 ,:strErrorMessage
                                 ,:strSteps
-                                ,:strfilename
-                                ,:strnewfilename
+                                ,:inFileName
+                                ,:inOriginalFilename
                                 ,:nStatusID
                                 ,:nUpdateID)";
                 $statement = $db->prepare($query);
@@ -1401,8 +1435,8 @@ require_once('../php/database.php');
                 $statement->bindParam(':strDescription', $strDescription);
                 $statement->bindParam(':strErrorMessage', $strErrorMessage);
                 $statement->bindParam(':strSteps', $strSteps);
-                $statement->bindParam(':strfilename', $strfilename);
-                $statement->bindParam(':strnewfilename', $strnewfilename);
+                $statement->bindParam(':inFileName', $newfilename);
+                $statement->bindParam(':inOriginalFilename', $filename);
                 $statement->bindParam(':nStatusID', $nStatusID);
                 $statement->bindParam(':nUpdateID', $nUpdateID);
                 $statement->execute();
@@ -1417,7 +1451,16 @@ require_once('../php/database.php');
                 $return[] = responceException($e->getMessage());
             }
         }
-        
+          else if( $process == "getAllRequests")
+        {
+            $query = "CALL spGetAllRequests";
+            $data = $db->query($query);
+            $return = array();
+            foreach($data as $row){
+                $return[] = $row;
+            }
+            
+        }
 
         else if( $process == "getRequests")
         {
@@ -1436,7 +1479,7 @@ require_once('../php/database.php');
         {            
             $inBizID = $_POST["inBizID"];
             //$query = "CALL spRequestGetByClient('$inBizID')";
-            $query = "select * from requests where BizRID = '$inBizID'";
+            $query = "select *, (SELECT Name from sys_lookups where RID = requests.ReqtypeID) as RequestType from requests where BizRID = '$inBizID'";
             $data = $db->query($query);
             $return = array();
             foreach($data as $row){
@@ -1473,7 +1516,7 @@ require_once('../php/database.php');
                 $return[] = $row;
             }            
         }
-        else if ($process == "getLookupByID") {
+        else if ($process == "getLookupByID1") {
              $nRID = $_POST['nRID'];
              $query = "SELECT Name FROM sys_lookups WHERE RID = :rid LIMIT 1";
              $stmt = $db->prepare($query);
@@ -1486,6 +1529,18 @@ require_once('../php/database.php');
                 $return = null; // or some error handling
              }
         }
+
+        else if ($process == "getLookupByID") {
+             $nRID = $_POST['nRID'];
+             
+             $query = "SELECT Name FROM sys_lookups WHERE RID = '$nRID'";
+             $data = $db->query($query);
+             $return = array();
+             foreach($data as $row){
+                $return[] = $row;
+             }
+        }
+
 
         else if( $process == "updateDepot")
         {

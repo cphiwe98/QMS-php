@@ -318,31 +318,31 @@ function debounce(func, delay) {
 //===== Date Functions ========
 //****************************** */
     // Initialize Flatpickr
-    flatpickr(".datePicker", {
-        dateFormat: "Y-m-d", // Customize the date format
-        defaultDate: "today", // Set default date to today
-        minDate: "today", // Restrict past dates
-        enableTime: false, // Enable time picker (set to true if needed)
-    });
+    //flatpickr(".datePicker", {
+    //    dateFormat: "Y-m-d", // Customize the date format
+    //    defaultDate: "today", // Set default date to today
+    //    minDate: "today", // Restrict past dates
+    //    enableTime: false, // Enable time picker (set to true if needed)
+    //});
 
-    flatpickr(".date", {
-        dateFormat: "Y-m-d", // Customize the date format
-        defaultDate: "today", // Set default date to today
-        enableTime: false, // Enable time picker (set to true if needed)
-    });
+    //flatpickr(".date", {
+    //    dateFormat: "Y-m-d", // Customize the date format
+    //    defaultDate: "today", // Set default date to today
+    //    enableTime: false, // Enable time picker (set to true if needed)
+    //});
     
     
-    flatpickr(".date_no_future", {
-        dateFormat: "Y-m-d", // Customize the date format
-        maxDate: "today", // Do not allow future dates
-        enableTime: false // No time picker
-    });
+    //flatpickr(".date_no_future", {
+    //    dateFormat: "Y-m-d", // Customize the date format
+    //    maxDate: "today", // Do not allow future dates
+    //    enableTime: false // No time picker
+    //});
     
 
 
 
 function showToast(type, position, msg, title) {
-    console.log(msg);
+    //console.log(msg);
     let boxPos;
     if (position == 'tl') { boxPos = 'toast-top-left'; }
     if (position == 'tr') { boxPos = 'toast-top-right'; }

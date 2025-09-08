@@ -250,7 +250,7 @@
                 <h2 class="modal-title fs-4" id="itRequestModalLabel">
                     <i class="fa fa-laptop me-2"></i> IT Service Request
                 </h2>
-                <button type="button" class="btn-close btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button id="modalClose" type="button" class="btn-close btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
               <ul class="nav nav-pills nav-fill" id="myTab" role="tablist" style="margin-bottom: 10px;">
@@ -528,19 +528,23 @@
                 <div class="tab-pane fade" id="requestDocuments" role="tabpanel" aria-labelledby="requestDocuments-tab">
                   <div class="row">
                     <div class="col-md-12">
-                      <div class="table-responsive text-nowrap">
-                          <table id="tblRequestDocuments" class="table table-hover">
-                            <thead>
-                              <tr>
-                                <th>Document Name</th>
-                                <th>Document Type</th>
-                                <th>Document Size</th>
-                                <th>Document Date</th>
-                                <th>Document Status</th>
-                              </tr>
-                            </thead>
-                        </table>
-                      </div>
+                        <div class="table-responsive text-nowrap">
+                            <ul id="documentsList">
+                                <!-- files will be appended here -->
+                            </ul>
+
+                            <!--<table id="tblRequestDocuments" class="table table-hover">
+        <thead>
+          <tr>
+            <th>Document Name</th>
+            <th>Document Type</th>
+            <th>Document Size</th>
+            <th>Document Date</th>
+            <th>Document Status</th>
+          </tr>
+        </thead>
+    </table>-->
+                        </div>
                     </div>
                   </div>
                 </div>

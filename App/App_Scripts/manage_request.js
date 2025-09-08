@@ -303,6 +303,7 @@ function onClickNewRequest() {
 
 function tblRequests() {
     let arrCols = [
+        { "sTitle": "RID", "bVisible": false },
         { "sTitle": "Ref ID" },
         { "sTitle": "Name" },
         { "sTitle": "Contact" },
@@ -412,12 +413,15 @@ function onClickSaveRequest() {
 }
 
 function loadRequests() {
+    //let data = {
+    //    process: "getRequests",
+    //    inID: 0,
+    //    inBizID: 0,
+    //    inEngID: 0,
+    //    updateID: appUserID,
+    //};
     let data = {
-        process: "getRequests",
-        inID: 0,
-        inBizID: 0,
-        inEngID: 0,
-        updateID: appUserID,
+        process: "getAllRequests"
     };
     $.ajax({
         type:"POST",
@@ -435,8 +439,34 @@ function loadRequests() {
     });
 }
 
+//function onSuccessLoadRequests(requestData) {
+//    console.log('onSuccessLoadRequests: ',requestData);
+//    arrRequests = requestData;
+//    DTRequests.fnClearTable();
+//    if (arrRequests && arrRequests.length > 0) {
+//        $("#lblAttachments").html(arrRequests.length);
+//        var arrData = new Array();
+//        var row;
+//        for (var i = 0; i < arrRequests.length; i++) {
+//            row = new Array();
+
+//            var item = arrRequests[i];
+//            row.push(item.RID);
+//            row.push(item.FullName);
+//            row.push(item.Phone);
+//            row.push(item.strReqTypeID);
+//            row.push(item.strDateCreated);
+//            row.push(item.strCreatedBy);
+//            //row.push('<button onclick="onClickDeleteDoc('+item.RID+',\'' + item.fileName +'\')" class="btn btn-danger btn-flat delete"><span class="fa fa-trash"></span> </button>');
+//            arrData.push(row);
+//        }
+//        //DTRequests.fnClearTable();
+//        DTRequests.fnAddData(arrData);
+//    }
+//}
+
 function onSuccessLoadRequests(requestData) {
-    console.log(requestData);
+    console.log("onSuccessLoadRequests: ", requestData);
     arrRequests = requestData;
     DTRequests.fnClearTable();
     if (arrRequests && arrRequests.length > 0) {
@@ -447,14 +477,26 @@ function onSuccessLoadRequests(requestData) {
             row = new Array();
 
             var item = arrRequests[i];
+
             row.push(item.RID);
+            row.push(item.ReferenceNumber);
             row.push(item.FullName);
             row.push(item.Phone);
+            /*  row.push(item.strReqTypeID);*/
             row.push(item.strReqTypeID);
-            row.push(item.strDateCreated);
-            row.push(item.strCreatedBy);
-            //row.push('<button onclick="onClickDeleteDoc('+item.RID+',\'' + item.fileName +'\')" class="btn btn-danger btn-flat delete"><span class="fa fa-trash"></span> </button>');
+            //row.push(item.ReqtypeID);
+            row.push(item.DateCreated);
+            row.push(item.FullName);
+            row.push('<button onclick="onClickDeleteDoc(' + item.RID + ',\'' + item.fileName + '\')" class="btn btn-danger btn-flat delete"><span class="fa fa-trash"></span> </button>');
             arrData.push(row);
+
+            //load the attachments            
+
+            let $list = $('#documentsList');
+            $list.empty();
+            let $link = '<a href="docs/' + item.FileName + '" download="' + item.OriginalFilename + '">' + item.OriginalFilename + '</a>'
+            let $li = $("<li>").append($link);
+            $list.append($li);
         }
         //DTRequests.fnClearTable();
         DTRequests.fnAddData(arrData);

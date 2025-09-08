@@ -1,4 +1,5 @@
 let logout = 0;
+let email = "";
 $(document).ready(function(e) {
 
     //Validate employee data
@@ -64,7 +65,10 @@ function onClickLogin()
         return;
     }
 
-    if ($("#txtEmail").val().includes("@narine.co.za") || $("#txtEmail").val().includes("@imogene.co.za")) {
+    email = $("#txtEmail").val();
+    console.log("email: ", email);
+
+    if ($("#txtEmail").val().includes("@narine.co.za")) {
         data = {
             "process": "startLogin",
             "strEmail": $("#txtEmail").val(),
@@ -88,7 +92,8 @@ function onClickLogin()
                 $("#frmLogin").removeClass("hidden");
             }
         });
-    } else {
+    }
+    else {
         let selectedId = $("#cbClientName").val();
         console.log("selectedId: ", selectedId)
 
@@ -139,11 +144,7 @@ function onClickLogin()
                 $("#frmLogin").removeClass("hidden");
             }
         });
-    }
-
-   
-
-        
+    }     
    
 
 }
@@ -166,7 +167,8 @@ function ResponseLogin(data)
             setCookie('uRID',response.RID,1);
             setCookie('nAccess',response.isAdmin,1);
             setCookie('dLastLogin', response.tmpPassword, 1);
-            setCookie('Email', response.Email, 1);
+            setCookie('Email', email, 1);
+            setCookie('BizID', 0, 1);
 
             window.location.assign("dashboard.html");
 
